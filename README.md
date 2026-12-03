@@ -27,13 +27,8 @@ A real-time crowd density monitoring project that uses RTSP video streaming, FFm
 Crowd-Density-Detection/
 ├── README.md
 ├── requirements.txt
-├── .gitignore
-├── main.py
-├── crowd_detection.py
-├── video_stream.py
-├── mediamtx.yml
-└── assets/
-    └── demo.png
+├── drtsp.py
+├── LICENSE
 ```
 
 ## ⚙️ Installation
@@ -48,7 +43,7 @@ cd Crowd-Density-Detection
 ### 2. Create a Virtual Environment (Optional)
 
 ```bash
-python -m venv venv
+python3 -m venv venv
 ```
 
 Activate it:

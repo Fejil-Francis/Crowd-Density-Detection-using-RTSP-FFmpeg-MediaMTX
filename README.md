@@ -1,105 +1,107 @@
 # Crowd Density Detection using RTSP, FFmpeg & MediaMTX
 
-## 📌 Project Overview
+## 📌 Overview
 
-This project implements a real-time crowd density monitoring system using video streams transmitted through the **RTSP (Real-Time Streaming Protocol)**.
+A real-time crowd density monitoring project that uses RTSP video streaming, FFmpeg, and MediaMTX server to process and transmit video streams for crowd detection and monitoring.
 
-The system uses **FFmpeg** for video processing and streaming, while **MediaMTX** acts as the RTSP media server to manage and distribute video streams. The video stream can be processed by a crowd detection model to identify people and estimate crowd density in real time.
-
-This project demonstrates the integration of computer vision, video streaming, and real-time media communication for crowd monitoring applications.
-
-## 🏗️ System Architecture
-
-```text
-Camera / Video Source
-        |
-        v
-      FFmpeg
-  Video Processing
-        |
-        v
-  RTSP Stream
-        |
-        v
-   MediaMTX Server
-        |
-        v
-  RTSP Stream Access
-        |
-        v
- Crowd Detection Model
-        |
-        v
- Crowd Density Output
-```
-
-## 🚀 Technologies Used
-
-- **RTSP** – Real-time video streaming protocol
-- **FFmpeg** – Video processing and stream transmission
-- **MediaMTX** – RTSP media server
-- **Python** – Application and computer vision development
-- **OpenCV** – Video frame processing
-- **Computer Vision** – Crowd detection and density estimation
-
-## ⚙️ Features
+## 🚀 Features
 
 - Real-time video streaming using RTSP
-- Video transmission using FFmpeg
-- RTSP stream management through MediaMTX
-- Integration with a crowd detection model
-- Live crowd monitoring from video streams
-- Modular architecture for further development
+- Video processing using FFmpeg
+- RTSP stream management using MediaMTX
+- Crowd detection using computer vision
+- Live person counting and crowd monitoring
 
-## 🛠️ Installation and Setup
+## 🛠️ Technologies Used
 
-### 1. Install FFmpeg
+- Python
+- OpenCV
+- RTSP
+- FFmpeg
+- MediaMTX
+- YOLO / Ultralytics
+
+## 📂 Project Structure
+
+```text
+Crowd-Density-Detection/
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── main.py
+├── crowd_detection.py
+├── video_stream.py
+├── mediamtx.yml
+└── assets/
+    └── demo.png
+```
+
+## ⚙️ Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Fejil-Francis/Crowd-Density-Detection.git
+cd Crowd-Density-Detection
+```
+
+### 2. Create a Virtual Environment (Optional)
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Python Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Install FFmpeg
 
 Download FFmpeg from:
 
 https://ffmpeg.org/download.html
 
-Verify the installation:
+Verify installation:
 
 ```bash
 ffmpeg -version
 ```
 
-### 2. Install MediaMTX
+### 5. Install MediaMTX
 
 Download MediaMTX from:
 
 https://github.com/bluenviron/mediamtx
 
-Extract the downloaded package and run the MediaMTX server.
+Extract the files and start the server.
 
-### 3. Configure RTSP Streaming
-
-Configure MediaMTX according to your video source and streaming requirements.
-
-The default RTSP port is:
-
-```text
-8554
+**Windows**
+```bash
+mediamtx.exe
 ```
 
-### 4. Start the RTSP Server
-
-Run the MediaMTX executable:
-
+**Linux**
 ```bash
 ./mediamtx
 ```
 
-On Windows:
+## 📡 RTSP Streaming
 
-```powershell
-mediamtx.exe
-```
-
-### 5. Stream Video using FFmpeg
-
-Example command for streaming a video file:
+Example FFmpeg command to stream a video file to MediaMTX:
 
 ```bash
 ffmpeg -re -stream_loop -1 -i input.mp4 -c:v libx264 -preset ultrafast -f rtsp rtsp://localhost:8554/live
@@ -107,46 +109,36 @@ ffmpeg -re -stream_loop -1 -i input.mp4 -c:v libx264 -preset ultrafast -f rtsp r
 
 Replace `input.mp4` with your video file.
 
-For a live camera or other video source, update the FFmpeg input accordingly.
-
-## 📡 Accessing the RTSP Stream
-
-Once the stream is running, it can be accessed using:
+The RTSP stream URL is:
 
 ```text
 rtsp://localhost:8554/live
 ```
 
-You can open the stream using VLC Media Player or connect it to your computer vision application.
+You can access the stream using VLC Media Player or your Python application.
 
-For remote access, replace `localhost` with the IP address of the machine running MediaMTX.
+## ▶️ Running the Project
 
-## 📊 Crowd Density Detection
+After starting MediaMTX and the RTSP stream, run:
 
-The RTSP stream can be connected to a computer vision model for real-time crowd detection.
+```bash
+python3 drtsp.py
+```
 
-The detection pipeline:
-
-1. Capture video frames from the RTSP stream.
-2. Process frames using the crowd detection model.
-3. Detect people in the video.
-4. Count detected individuals.
-5. Estimate crowd density based on the detection results.
+Make sure the RTSP URL in your code matches the stream URL.
 
 ## 🎯 Applications
 
-- Public space crowd monitoring
-- Event and gathering surveillance
-- Smart city applications
-- Crowd management and safety
+- Crowd monitoring in public places
+- Event crowd management
+- Smart city surveillance
+- Public safety monitoring
 - Real-time video analytics
 
 ## 🔮 Future Improvements
 
-- Integration with advanced object detection models
-- Crowd density classification (Low, Medium, High)
-- Real-time dashboard for crowd monitoring
-- Multiple RTSP camera support
-- Automated alerts for overcrowding
-- Improved detection accuracy in dense environments
-
+- Crowd density classification
+- Multiple camera support
+- Real-time monitoring dashboard
+- Overcrowding alerts
+- Improved detection accuracy

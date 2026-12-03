@@ -2,24 +2,28 @@
 
 ## 📌 Overview
 
-A real-time crowd density monitoring project that uses RTSP video streaming, FFmpeg, and MediaMTX server to process and transmit video streams for crowd detection and monitoring.
+A real-time crowd density monitoring project that uses RTSP video streaming, FFmpeg, and MediaMTX server for video transmission and processing. It uses the **RT-DETR (Real-Time Detection Transformer)** model for detecting people and vehicles, counting objects, and classifying crowd levels.
 
 ## 🚀 Features
 
 - Real-time video streaming using RTSP
 - Video processing using FFmpeg
 - RTSP stream management using MediaMTX
-- Crowd detection using computer vision
-- Live person counting and crowd monitoring
+- Person and vehicle detection using RT-DETR
+- Outdoor person counting and vehicle counting
+- Crowd level classification (Low, Medium, High)
+- Real-time monitoring with an information dashboard
+- Processed video recording
 
 ## 🛠️ Technologies Used
 
 - Python
 - OpenCV
+- RT-DETR (Real-Time Detection Transformer)
+- Ultralytics
 - RTSP
 - FFmpeg
 - MediaMTX
-- YOLO / Ultralytics
 
 ## 📂 Project Structure
 
@@ -28,7 +32,7 @@ Crowd-Density-Detection/
 ├── README.md
 ├── requirements.txt
 ├── drtsp.py
-├── LICENSE
+└── LICENSE
 ```
 
 ## ⚙️ Installation
@@ -96,7 +100,7 @@ mediamtx.exe
 
 ## 📡 RTSP Streaming
 
-Example FFmpeg command to stream a video file to MediaMTX:
+Use FFmpeg to stream a video file to MediaMTX:
 
 ```bash
 ffmpeg -re -stream_loop -1 -i input.mp4 -c:v libx264 -preset ultrafast -f rtsp rtsp://localhost:8554/live
@@ -110,7 +114,7 @@ The RTSP stream URL is:
 rtsp://localhost:8554/live
 ```
 
-You can access the stream using VLC Media Player or your Python application.
+The stream can be accessed using VLC Media Player or the Python application.
 
 ## ▶️ Running the Project
 
@@ -120,11 +124,20 @@ After starting MediaMTX and the RTSP stream, run:
 python3 drtsp.py
 ```
 
-Make sure the RTSP URL in your code matches the stream URL.
+Make sure the RTSP URL in the code matches the stream URL.
+
+## 🤖 Model Used
+
+**RT-DETR-L (Real-Time Detection Transformer)**
+
+RT-DETR is a real-time object detection model based on transformer architecture. The RT-DETR-L variant is used to detect people and vehicles in the incoming video stream.
+
+The detected objects are used for counting and heuristic crowd-level classification.
 
 ## 🎯 Applications
 
 - Crowd monitoring in public places
+- Traffic and pedestrian monitoring
 - Event crowd management
 - Smart city surveillance
 - Public safety monitoring
@@ -132,8 +145,12 @@ Make sure the RTSP URL in your code matches the stream URL.
 
 ## 🔮 Future Improvements
 
-- Crowd density classification
 - Multiple camera support
 - Real-time monitoring dashboard
-- Overcrowding alerts
+- Automated overcrowding alerts
 - Improved detection accuracy
+- Enhanced crowd density estimation
+
+
+---
+
